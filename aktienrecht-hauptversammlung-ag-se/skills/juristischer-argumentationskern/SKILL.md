@@ -52,11 +52,11 @@ Nutze nur den zur konkreten Streitfrage passenden Anker. Übernimm Rechtssatz, t
 
    **Quellenstatus:** Übernommener dokumentierter Nachweis; am 18.11.2026 keine erneute Volltextprüfung. Übernommener Prüf-/Aktenstand: 2026-09-23.
 
-2. [BGH, Urteil vom 08.02.2010 – II ZR 94/08](https://juris.bundesgerichtshof.de/cgi-bin/rechtsprechung/document.py?Art=pm&Blank=1&Datum=2010-2&Gericht=bgh&file=dokument.pdf&linked=urt&nr=51361). **Anwendung:** Satzungsmäßige Ermächtigung und angemessenen Zeitrahmen für Rede- und Fragerecht im Leitfaden abbilden; konkrete Einschränkung pflichtgemäß und gleichbehandelnd begründen. **Grenze:** Die Satzung beseitigt nicht die Einzelfallprüfung. Präsenzfall; Besonderheiten heutiger virtueller Hauptversammlungen gesondert prüfen.
+2. [BGH, Urteil vom 08.02.2010 – II ZR 94/08](https://www.bundesgerichtshof.de/SharedDocs/Entscheidungen/DE/Zivilsenate/II_ZS/2008/II_ZR__94-08.pdf?__blob=publicationFile&v=1). **Anwendung:** Satzungsmäßige Ermächtigung und angemessenen Zeitrahmen für Rede- und Fragerecht im Leitfaden abbilden; konkrete Einschränkung pflichtgemäß und gleichbehandelnd begründen. **Grenze:** Die Satzung beseitigt nicht die Einzelfallprüfung. Präsenzfall; Besonderheiten heutiger virtueller Hauptversammlungen gesondert prüfen.
 
    **Quellenstatus:** Am 18.11.2026 amtlichen Leitsatz im Suchindex gelesen; direkter PDF-Abruf 403. Keine heutige vollständige Gründeprüfung.
 
-3. [BGH, Urteil vom 30.06.2015 – II ZR 142/14](https://juris.bundesgerichtshof.de/cgi-bin/rechtsprechung/document.py?Gericht=bgh&Art=en&nr=72472&pos=0&anz=1&Blank=1.pdf). **Anwendung:** Bei Absage feststellen, welches Organ einberufen hat und ob erschienene Aktionäre nach dem angekündigten Beginn bereits im Versammlungsraum zusammengetreten sind. **Grenze:** Grundsätzliche Absagekompetenz endet in der beschriebenen Präsenzsituation; keine pauschale Übertragung auf den technischen Ablauf einer virtuellen Versammlung.
+3. [BGH, Urteil vom 30.06.2015 – II ZR 142/14](https://www.bundesgerichtshof.de/SharedDocs/Entscheidungen/DE/Zivilsenate/II_ZS/2014/II_ZR_142-14.pdf?__blob=publicationFile&v=1). **Anwendung:** Bei Absage feststellen, welches Organ einberufen hat und ob erschienene Aktionäre nach dem angekündigten Beginn bereits im Versammlungsraum zusammengetreten sind. **Grenze:** Grundsätzliche Absagekompetenz endet in der beschriebenen Präsenzsituation; keine pauschale Übertragung auf den technischen Ablauf einer virtuellen Versammlung.
 
    **Quellenstatus:** Am 18.11.2026 amtlichen Leitsatz im Suchindex gelesen; direkter PDF-Abruf nicht verfügbar. Keine heutige vollständige Gründeprüfung.
 

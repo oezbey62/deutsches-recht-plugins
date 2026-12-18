@@ -11,7 +11,7 @@ import sys
 from dataclasses import dataclass, field
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import unquote, urlparse
 
 from query_common import (
     is_https_url,
@@ -55,7 +55,9 @@ SEARCH_FIELDS = (
 )
 LIVE_CHECK_NOTICE = (
     "Nutzermaterial: Gericht, Datum, Aktenzeichen, Tenor und tragende Passage vor "
-    "Schriftsatzverwendung am Volltext oder in einer amtlichen Quelle live prüfen."
+    "Schriftsatzverwendung am Volltext oder in einer amtlichen Quelle live prüfen. "
+    "Technische Suchmerkmale können offen geblieben sein. Beträge können Rückabwicklungen "
+    "vor Nutzungsabzug betreffen. Bei Klageabweisung kann der Wert 0 stehen."
 )
 EXPECTED_ROOT_FIELDS = {"titel", "stand", "hinweis", "anzahl", "entscheidungen"}
 EXPECTED_FIELDS = {
@@ -206,9 +208,16 @@ def load_corpus(path: Path = CORPUS_PATH) -> dict:
                     raise ValueError(f"{label}.{field} muss bei anonymisierten Instanzdaten null sein")
             if record["motor"] != "EA288":
                 raise ValueError(f"{label}.motor muss EA288 sein")
-            for field in ("volltext_url", "podcast_url"):
-                if not is_https_url(record[field]):
-                    raise ValueError(f"{label}.{field} ist für Instanzdaten erforderlich")
+            if not re.search(r"[A-Za-z]", record["az"]):
+                raise ValueError(f"{label}.az fehlt das Registerzeichen")
+            full_text = record["volltext_url"]
+            if full_text is None:
+                raise ValueError(f"{label}.volltext_url ist für Instanzdaten erforderlich")
+            # Eine Kanzleibesprechung ist optional und kein Entscheidungsnachweis.
+            if full_text == record["podcast_url"] or unquote(urlparse(full_text).path).lower().endswith(
+                (".mp3", ".m4a", ".wav", ".ogg")
+            ):
+                raise ValueError(f"{label}.volltext_url verweist auf eine Audiodatei oder den Podcast")
             require_nonnegative_number(
                 record["differenzschaden_eur"],
                 f"{label}.differenzschaden_eur",
@@ -348,8 +357,8 @@ def render_markdown(
         return "\n".join(lines) + "\n"
     lines.extend(
         [
-            "| Typ | Gericht | Datum | Az. | Modell | Einrichtung | Betrag EUR | Volltext |",
-            "| --- | --- | --- | --- | --- | --- | ---: | --- |",
+            "| Typ | Gericht | Datum | Az. | Modell | Suchmerkmale | Betrag EUR | Volltext | Prüfhinweis |",
+            "| --- | --- | --- | --- | --- | --- | ---: | --- | --- |",
         ]
     )
     for record in records:
@@ -368,6 +377,7 @@ def render_markdown(
                     _escape_markdown(record.get("abschalteinrichtung")),
                     _format_amount(record.get("differenzschaden_eur")),
                     full_text,
+                    _escape_markdown((record.get("quelle") or "").partition(" · ")[2] or "–"),
                 )
             )
             + " |"
